@@ -1,0 +1,6 @@
+# Copy to .dev.vars for `npx wrangler pages dev dist` (never commit .dev.vars).
+# Leave ANTHROPIC_API_KEY empty to run in Demo Mode.
+ANTHROPIC_API_KEY=
+ANTHROPIC_MODEL=claude-sonnet-5-5
+DEMO_RATE_LIMIT_PER_HOUR=12
+DEMO_MODE=false

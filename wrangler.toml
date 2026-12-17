@@ -1,0 +1,17 @@
+# Cloudflare Pages configuration for GrantTriage.
+# Static assets are served from ./dist and /functions/api/*.ts become Pages Functions.
+# Secrets (ANTHROPIC_API_KEY) are NEVER stored here: set them with
+#   npx wrangler pages secret put ANTHROPIC_API_KEY --project-name granttriage
+# or in the Cloudflare dashboard (Settings -> Variables and Secrets -> Encrypt).
+name = "granttriage"
+pages_build_output_dir = "./dist"
+compatibility_date = "2026-11-01"
+
+[vars]
+# Model used by functions/api/analyze.ts. Override per environment if needed.
+ANTHROPIC_MODEL = "claude-sonnet-5-5"
+# Max live Claude analyses per client IP per hour (best-effort, per isolate).
+# Requests over the limit receive a clearly labeled Demo Mode response.
+DEMO_RATE_LIMIT_PER_HOUR = "12"
+# Set to "true" to force Demo Mode for every request (no API spend).
+DEMO_MODE = "false"
